@@ -1,0 +1,8 @@
+package com.restaurantetech.svcorders.exception;
+
+public class DishNotAvailableException extends RuntimeException {
+
+    public DishNotAvailableException(String message) {
+        super(message);
+    }
+}

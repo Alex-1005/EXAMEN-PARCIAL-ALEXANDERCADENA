@@ -1,0 +1,145 @@
+{
+  "info": {
+    "name": "RestauranteTech",
+    "description": "Coleccion de endpoints para RestauranteTech (via NGINX API Gateway, puerto 8080)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Menu",
+      "item": [
+        {
+          "name": "Crear plato",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ceviche de camaron\",\n  \"description\": \"Ceviche fresco con camaron y limon\",\n  \"category\": \"Entrada\",\n  \"price\": 12.50,\n  \"available\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/menu/dishes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "menu", "dishes"]
+            }
+          }
+        },
+        {
+          "name": "Listar platos",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/menu/dishes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "menu", "dishes"]
+            }
+          }
+        },
+        {
+          "name": "Obtener plato por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/menu/dishes/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "menu", "dishes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar plato",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ceviche de camaron especial\",\n  \"description\": \"Ceviche fresco con camaron, limon y cebolla morada\",\n  \"category\": \"Entrada\",\n  \"price\": 14.00,\n  \"available\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/menu/dishes/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "menu", "dishes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar plato",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/menu/dishes/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "menu", "dishes", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Crear pedido",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Juan Perez\",\n  \"dishId\": 1,\n  \"quantity\": 2\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            }
+          }
+        },
+        {
+          "name": "Listar pedidos",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            }
+          }
+        },
+        {
+          "name": "Obtener pedido por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar pedido",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

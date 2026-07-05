@@ -1,0 +1,108 @@
+version: "3.9"
+
+services:
+
+  postgres-menu:
+    image: postgres:16-alpine
+    container_name: postgres-menu
+    restart: always
+    environment:
+      POSTGRES_DB: db_menu
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_menu_data:/var/lib/postgresql/data
+    networks:
+      - restaurantetech-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres-orders:
+    image: postgres:16-alpine
+    container_name: postgres-orders
+    restart: always
+    environment:
+      POSTGRES_DB: db_orders
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_orders_data:/var/lib/postgresql/data
+    networks:
+      - restaurantetech-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  svc-menu:
+    build:
+      context: ./svc-menu
+      dockerfile: Dockerfile
+    container_name: svc-menu
+    restart: always
+    environment:
+      DB_HOST: postgres-menu
+      DB_PORT: 5432
+      DB_NAME: db_menu
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    ports:
+      - "8081:8081"
+    depends_on:
+      postgres-menu:
+        condition: service_healthy
+    networks:
+      - restaurantetech-network
+
+  svc-orders:
+    build:
+      context: ./svc-orders
+      dockerfile: Dockerfile
+    container_name: svc-orders
+    restart: always
+    environment:
+      DB_HOST: postgres-orders
+      DB_PORT: 5432
+      DB_NAME: db_orders
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      SVC_MENU_URL: http://svc-menu:8081
+    ports:
+      - "8082:8082"
+    depends_on:
+      postgres-orders:
+        condition: service_healthy
+      svc-menu:
+        condition: service_started
+    networks:
+      - restaurantetech-network
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: nginx-gateway
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - svc-menu
+      - svc-orders
+    networks:
+      - restaurantetech-network
+
+networks:
+  restaurantetech-network:
+    driver: bridge
+
+volumes:
+  postgres_menu_data:
+  postgres_orders_data:
